@@ -1,5 +1,5 @@
 ---
-description: Scan this project's AI agent, MCP and n8n configuration files with the offline nivoryn scanner (pinned to 0.5.0), explain each finding in plain language, and say how to fix each one.
+description: Scan this project's AI agent, MCP and n8n configuration files with the offline nivoryn scanner (pinned to 0.5.1), explain each finding in plain language, and say how to fix each one.
 argument-hint: "[path]"
 disable-model-invocation: true
 ---
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Run the nivoryn scanner on this project and explain what it found. nivoryn reads configuration
 files only. It never starts MCP servers, never runs commands it finds, never prints secret values
-and makes no network requests. The only download is `npx` fetching the pinned `nivoryn@0.5.0`
+and makes no network requests. The only download is `npx` fetching the pinned `nivoryn@0.5.1`
 package from the npm registry the first time.
 
 ## 1. Choose the directory
@@ -23,10 +23,10 @@ package from the npm registry the first time.
 Run this one command with the Bash tool (replace `.` with the chosen path if one was given):
 
 ```bash
-npx -y nivoryn@0.5.0 scan --path . --format json
+npx -y nivoryn@0.5.1 scan --path . --format json
 ```
 
-- Keep the version pinned to exactly `0.5.0`. Do not use `@latest` or drop the version.
+- Keep the version pinned to exactly `0.5.1`. Do not use `@latest` or drop the version.
 - Do not add `--include-user-config` unless the user asks to include their home directory
   configuration.
 - Exit code `0` means the scan completed, whatever it found. Exit code `2` means the scan itself
@@ -77,7 +77,7 @@ config, or bypass mode in `.claude/settings*.json`), offer to show what it would
 the user says yes, run (with the same path as the scan):
 
 ```bash
-npx -y nivoryn@0.5.0 fix --path .
+npx -y nivoryn@0.5.1 fix --path .
 ```
 
 This is a dry run: it prints a diff and changes nothing. Show the diff and the notes under it, and

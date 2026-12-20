@@ -27,8 +27,8 @@ You need Node.js 20 or later, because the plugin runs the scanner with `npx`.
 
 | Command                   | What it does                                                                                                                                                             |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/nivoryn:scan [path]`    | Runs `npx -y nivoryn@0.5.0 scan --path . --format json` (or on `path`), explains the findings and how to fix each one, and offers a dry-run preview of the safe autofix. |
-| `/nivoryn:explain <rule>` | Runs `npx -y nivoryn@0.5.0 explain <rule> --json` and explains one rule, such as `NIV-010`.                                                                              |
+| `/nivoryn:scan [path]`    | Runs `npx -y nivoryn@0.5.1 scan --path . --format json` (or on `path`), explains the findings and how to fix each one, and offers a dry-run preview of the safe autofix. |
+| `/nivoryn:explain <rule>` | Runs `npx -y nivoryn@0.5.1 explain <rule> --json` and explains one rule, such as `NIV-010`.                                                                              |
 
 The plugin also has a skill, `review-agent-configs`, that tells Claude when a scan is worth
 suggesting: when you review or change MCP or Claude Code settings, add an MCP server, or are about
@@ -37,12 +37,12 @@ run the scanner by itself.
 
 ## What it does
 
-- Runs one pinned version of the scanner, `nivoryn@0.5.0`, so you know exactly which code runs.
+- Runs one pinned version of the scanner, `nivoryn@0.5.1`, so you know exactly which code runs.
 - Reads configuration files in the project directory. Your home directory is only read if you ask
   for it (`--include-user-config`).
 - Starts with the scanner's own plain-English summary (`plainSummary`), then explains each finding
   and its fix.
-- Can preview nivoryn's safe autofix (`npx -y nivoryn@0.5.0 fix --path .`) when the scan found a
+- Can preview nivoryn's safe autofix (`npx -y nivoryn@0.5.1 fix --path .`) when the scan found a
   plain-text key in an MCP config or bypass mode in Claude Code settings. This is a dry run: it
   prints a diff and changes nothing. Claude asks before running it, never adds `--write` unless you
   ask for it after seeing the diff, and never picks a version to pin.
@@ -60,7 +60,7 @@ run the scanner by itself.
 ## Privacy
 
 The scanner works offline. It sends no telemetry and uploads nothing, and it never prints secret
-values. The only network request is `npx` downloading the `nivoryn@0.5.0` package from the npm
+values. The only network request is `npx` downloading the `nivoryn@0.5.1` package from the npm
 registry the first time (or from the registry your npm is configured to use). The plugin itself
 contains only Markdown instructions and JSON metadata, with no code of its own. What Claude does
 with the scan output follows your normal Claude Code settings.

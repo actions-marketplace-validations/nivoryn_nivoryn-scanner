@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.1 (2026-12-21)
+
+A small fix for the Mini Shai-Hulud worm (reported 15 Dec 2026) and for the plain summary.
+
+- **NIV-013, HIGH**: a project SessionStart hook (Claude Code, Codex, Gemini CLI, Kiro) whose
+  command is exactly `node` or `bun` on `.claude/setup.mjs` or `.vscode/setup.mjs` (optionally
+  with a second runtime after `||`) is the hook and file the worm writes. 0.5.0 rated it as an
+  INFO note like any other repository setup script. The title now names the file, and the finding
+  says what to do. Any other repository script run at session start stays an INFO note. The
+  worm's `.vscode/tasks.json` task that runs when the folder opens was already rated HIGH.
+- **Plain summary**: when the only finding is the note for a repository script that runs when a
+  session starts, the summary no longer says "No risky setting was found". It says "1 thing to
+  check: a script from this repository runs automatically when a session starts. Read it."
+
 ## 0.5.0 (2026-12-15)
 
 A safe autofix (`nivoryn fix`, a dry run unless you add `--write`), a short plain-English summary

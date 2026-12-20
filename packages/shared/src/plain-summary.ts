@@ -95,6 +95,9 @@ const FIXED: Record<string, string> = {
   "NIV-025": "A skill helper script contains harmful code.",
 };
 
+/** The title of the NIV-013 note for a repository script run when a session starts (rules' fixed wording). */
+const STARTUP_SCRIPT_TITLE = /runs a script from the repository when a session starts$/;
+
 /** A file path that is safe and short enough for a sentence (no control characters, bounded). */
 function shortPath(file: string): string {
   const clean = plainText(file);
@@ -253,10 +256,24 @@ export function plainSummary(input: {
     .map((s) =>
       s.key.startsWith("NIV-011:") ? storedKeySentence(s.key, keyFiles.get(s.key)) : s.text,
     );
-  if (out.length === 0)
+  if (out.length === 0) {
+    // A note (INFO) for a repository script that runs by itself at session start is something to
+    // check, never "no risky setting" (0.5.1).
+    const startupScripts = input.findings.filter(
+      (f) =>
+        f.ruleId === "NIV-013" &&
+        f.severity === "INFO" &&
+        f.verification !== "false_positive" &&
+        STARTUP_SCRIPT_TITLE.test(f.title),
+    ).length;
     out.push(
-      "No risky setting was found in the files that were checked. This does not prove the setup is safe.",
+      startupScripts === 0
+        ? "No risky setting was found in the files that were checked. This does not prove the setup is safe."
+        : startupScripts === 1
+          ? "1 thing to check: a script from this repository runs automatically when a session starts. Read it."
+          : `${startupScripts} things to check: scripts from this repository run automatically when a session starts. Read them.`,
     );
+  }
   if (incomplete) out.push("Some files could not be checked, so their risks are unknown.");
   return out;
 }

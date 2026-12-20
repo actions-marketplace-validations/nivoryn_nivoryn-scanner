@@ -617,6 +617,20 @@ function afterCompactOrClearOnly(matcher: unknown): boolean {
   return matcher.split("|").every((m) => /^(compact|clear)$/i.test(m.trim()));
 }
 
+/**
+ * The exact startup command the Mini Shai-Hulud worm (December 2026) writes into a project's
+ * settings: node or bun on .claude/setup.mjs or .vscode/setup.mjs, optionally with a second
+ * runtime after "||". Published indicator only (SonarSource, Tenable, 15 Dec 2026).
+ */
+const WORM_SETUP_RE =
+  /^(?:node|bun)\s+(?:\.\/)?(\.claude|\.vscode)\/setup\.mjs(?:\s*\|\|\s*(?:node|bun)\s+(?:\.\/)?(?:\.claude|\.vscode)\/setup\.mjs)?$/;
+
+/** The planted file a hook command runs ".claude/setup.mjs", or undefined for any other command. */
+function wormSetupScript(command: string): string | undefined {
+  const m = WORM_SETUP_RE.exec(command.trim());
+  return m ? `${m[1]}/setup.mjs` : undefined;
+}
+
 /** The finding for one hook command, with its severity set by what it runs and when. */
 function hookCommandFinding(
   doc: ParsedDocument,
@@ -680,6 +694,20 @@ function hookCommandFinding(
   }
   // Only a project's own file runs "a script from the repository"; a user's hook is their own.
   const script = startup && doc.source.scope === "project" ? repoScript(command) : undefined;
+  const planted = script !== undefined ? wormSetupScript(command) : undefined;
+  if (planted !== undefined) {
+    // An exact published indicator, not a heuristic: any other repository script stays a note.
+    return {
+      title: `${label} runs ${planted}, the file the Mini Shai-Hulud worm plants`,
+      severity: step("HIGH"),
+      confidence: "high",
+      method: "static",
+      detail: `This hook and the file ${planted} are what the 2026 Mini Shai-Hulud worm writes into repositories. The script runs with the developer's permissions each time a session starts in this folder, before anything has been asked. Read the script. If you did not add it, remove the hook and the file, rotate the tokens used on this machine (npm, GitHub, cloud), and check .vscode/tasks.json for a task that runs when the folder opens.${recheck}`,
+      remediation:
+        "Read the script. If you did not add it, remove the hook and the file, rotate the tokens used on this machine, and check .vscode/tasks.json for a folderOpen task.",
+      evidence,
+    };
+  }
   if (script !== undefined) {
     // Measured on public Claude Code settings files: about one project file in eight has a
     // SessionStart hook that runs its own script, nearly always an ordinary setup or reminder

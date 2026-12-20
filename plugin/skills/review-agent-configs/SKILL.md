@@ -27,11 +27,11 @@ Do not run the scanner on your own. Suggest the command and let the user run it:
   scans another directory.
 - `/nivoryn:explain <rule>` explains one rule, such as `NIV-010`.
 
-If the user asks you to run it directly, use exactly `npx -y nivoryn@0.5.0 scan --path . --format json`
+If the user asks you to run it directly, use exactly `npx -y nivoryn@0.5.1 scan --path . --format json`
 and follow the same rules as `/nivoryn:scan`: explain the findings in plain language, never print
 secret values, and do not edit files unless the user explicitly asks you to apply a fix.
 
-To show what nivoryn's safe autofix would change, suggest `npx -y nivoryn@0.5.0 fix --path .`. It
+To show what nivoryn's safe autofix would change, suggest `npx -y nivoryn@0.5.1 fix --path .`. It
 is a dry run that prints a diff and writes nothing. Never add `--write` unless the user asks for it
 after seeing the diff, and never choose a version for `--pin`.
 
